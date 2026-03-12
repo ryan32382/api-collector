@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  api-collector:
+    build:
+      context: https://github.com/ryan32382/api-collector.git
+      dockerfile: Dockerfile
+    container_name: api-collector
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - API_BASE_URL=http://192.168.1.2:6688
+      - DB_HOST=192.168.1.2
+      - DB_PORT=9918
+      - DB_NAME=test_db
+      - DB_USER=noney
+      - DB_PASSWORD=jiegede3
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge
